@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
 namespace Goodtocode.Validation;
@@ -9,7 +9,7 @@ public static class ConfigureServices
     {
         var executingAssembly = Assembly.GetExecutingAssembly();
         var callingAssembly = Assembly.GetCallingAssembly();
-        
+
         return services.AddValidationServices(executingAssembly, callingAssembly);
     }
 
@@ -21,7 +21,7 @@ public static class ConfigureServices
             return services;
 
         var assembliesToScan = new HashSet<Assembly>(assemblies);
-        
+
         foreach (var assembly in assembliesToScan)
         {
             var validatorTypes = assembly
@@ -34,7 +34,7 @@ public static class ConfigureServices
             foreach (var validatorType in validatorTypes)
             {
                 var validatorInterface = validatorType.GetInterfaces()
-                    .First(i => i.IsGenericType && 
+                    .First(i => i.IsGenericType &&
                         i.GetGenericTypeDefinition() == typeof(IValidator<>));
 
                 services.AddTransient(validatorInterface, validatorType);
